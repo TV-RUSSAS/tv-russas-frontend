@@ -1,6 +1,7 @@
 ﻿'use client';
 import '@/app/admin/admin.css';
 import { usePathname } from 'next/navigation';
+import { useEffect, useState } from 'react';
 import { AdminSidebar } from './AdminSidebar';
 import { AdminTopbar } from './AdminTopbar';
 import { useAdminAuth } from '@/hooks/useAdminAuth';
@@ -29,10 +30,25 @@ export function AdminLayoutClient({ children }: { children: React.ReactNode }) {
 
 function AdminLayoutInner({ children, pathname }: { children: React.ReactNode; pathname: string }) {
   const { user, loading, logout } = useAdminAuth();
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+
+  // Fecha o menu ao trocar de página (celular)
+  useEffect(() => {
+    setSidebarOpen(false);
+  }, [pathname]);
+
+  // Trava a rolagem do fundo enquanto o menu está aberto
+  useEffect(() => {
+    document.body.style.overflow = sidebarOpen ? 'hidden' : '';
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [sidebarOpen]);
 
   const title = Object.entries(PAGE_TITLES)
     .sort((a, b) => b[0].length - a[0].length)
     .find(([key]) => pathname.startsWith(key))?.[1] || 'Painel';
+
 
   if (loading) {
     return (
@@ -49,9 +65,20 @@ function AdminLayoutInner({ children, pathname }: { children: React.ReactNode; p
 
   return (
     <div className="cms-root">
-      <AdminSidebar user={user} />
+      <AdminSidebar user={user} open={sidebarOpen} onClose={() => setSidebarOpen(false)} />
+      <div
+        className={`cms-sidebar-backdrop${sidebarOpen ? ' open' : ''}`}
+        onClick={() => setSidebarOpen(false)}
+        aria-hidden="true"
+      />
       <div className="cms-main">
-        <AdminTopbar title={title} user={user} onLogout={logout} />
+        <AdminTopbar
+          title={title}
+          user={user}
+          onLogout={logout}
+          onMenuClick={() => setSidebarOpen((v) => !v)}
+          menuOpen={sidebarOpen}
+        />
         <main className="cms-content">
           {children}
         </main>

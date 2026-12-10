@@ -94,9 +94,11 @@ const NAV_GROUPS: NavGroup[] = [
 interface Props {
   user: AdminUser | null;
   sugestoesCount?: number;
+  open?: boolean;
+  onClose?: () => void;
 }
 
-export function AdminSidebar({ user, sugestoesCount }: Props) {
+export function AdminSidebar({ user, sugestoesCount, open, onClose }: Props) {
   const pathname = usePathname();
   const logoUrl = '/logo-tv-russas.png';
 
@@ -106,14 +108,14 @@ export function AdminSidebar({ user, sugestoesCount }: Props) {
   };
 
   return (
-    <aside className="cms-sidebar" style={{ display: 'flex', flexDirection: 'column', height: '100vh' }}>
+    <aside className={`cms-sidebar${open ? ' open' : ''}`} style={{ display: 'flex', flexDirection: 'column' }}>
       {/* Topo / Logo */}
       <div className="cms-sidebar-logo" style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '18px 16px', borderBottom: '1px solid var(--c-border)', flexShrink: 0 }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img 
-            src={logoUrl} 
-            alt={"Logo " + TEXTS.brand.name} 
+          <img
+            src={logoUrl}
+            alt={"Logo " + TEXTS.brand.name}
             style={{ height: '32px', width: 'auto', objectFit: 'contain' }}
             onError={(e) => {
               const target = e.target as HTMLImageElement;
@@ -155,6 +157,7 @@ export function AdminSidebar({ user, sugestoesCount }: Props) {
                     href={item.href}
                     className={`cms-nav-item${isActive ? ' active' : ''}`}
                     style={{ textDecoration: 'none' }}
+                    onClick={onClose}
                   >
                     <span className="cms-nav-icon">
                       <IconComponent size={15} strokeWidth={isActive ? 2.2 : 1.6} />

@@ -1,13 +1,16 @@
 'use client';
 import { AdminUser } from '@/hooks/useAdminAuth';
+import { Menu, X } from 'lucide-react';
 
 interface Props {
   title: string;
   user: AdminUser | null;
   onLogout: () => void;
+  onMenuClick?: () => void;   // ← nova
+  menuOpen?: boolean;         // ← nova
 }
 
-export function AdminTopbar({ title, user, onLogout }: Props) {
+export function AdminTopbar({ title, user, onLogout, onMenuClick, menuOpen }: Props) {
 
   const initials = user?.nome
     ? user.nome.split(' ').map(n => n[0]).slice(0, 2).join('').toUpperCase()
@@ -22,7 +25,18 @@ export function AdminTopbar({ title, user, onLogout }: Props) {
 
   return (
     <header className="cms-topbar">
-      <h1 className="cms-topbar-title">{title}</h1>
+      <div className="cms-topbar-left">
+        <button
+          type="button"
+          className="cms-menu-toggle"
+          onClick={onMenuClick}
+          aria-label={menuOpen ? 'Fechar menu' : 'Abrir menu'}
+          aria-expanded={menuOpen}
+        >
+          {menuOpen ? <X size={20} /> : <Menu size={20} />}
+        </button>
+        <h1 className="cms-topbar-title">{title}</h1>
+      </div>
 
       <div className="cms-topbar-right">
         {/* Data atual */}
