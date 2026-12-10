@@ -307,7 +307,7 @@ export default function BannersAdmin() {
             <span>Carregando banners...</span>
           </div>
         ) : (
-          <table className="cms-table">
+          <table className="cms-table cms-banners-table">
             <thead>
               <tr>
                 <th style={{ width: "25%" }}>Banner</th>
@@ -339,7 +339,7 @@ export default function BannersAdmin() {
 
                   return (
                     <tr key={banner.id}>
-                      <td style={{ verticalAlign: "middle" }}>
+                      <td className="cb-banner" style={{ verticalAlign: "middle" }}>
                         <div
                           style={{
                             display: "flex",
@@ -370,7 +370,7 @@ export default function BannersAdmin() {
                           </div>
                         </div>
                       </td>
-                      <td style={{ verticalAlign: "middle" }}>
+                      <td className="cb-pos" style={{ verticalAlign: "middle" }}>
                         <code
                           style={{
                             fontSize: "11px",
@@ -401,6 +401,7 @@ export default function BannersAdmin() {
                         </code>
                       </td>
                       <td
+                        className="cb-link"
                         style={{
                           verticalAlign: "middle",
                           fontSize: "13px",
@@ -431,6 +432,7 @@ export default function BannersAdmin() {
                         )}
                       </td>
                       <td
+                        className="cb-status"
                         style={{ textAlign: "center", verticalAlign: "middle" }}
                       >
                         {banner.ativo ? (
@@ -462,6 +464,7 @@ export default function BannersAdmin() {
                         )}
                       </td>
                       <td
+                        className="cb-actions"
                         style={{ textAlign: "right", verticalAlign: "middle" }}
                       >
                         <div
@@ -495,346 +498,352 @@ export default function BannersAdmin() {
             </tbody>
           </table>
         )}
-      </div>
+      </div >
 
       {/* Modal Criar/Editar */}
-      {modalOpen && (
-        <div className="cms-modal-overlay" onClick={() => setModalOpen(false)}>
-          <div className="cms-modal" onClick={(e) => e.stopPropagation()}>
-            <div className="cms-modal-header">
-              <span
-                className="cms-modal-title"
-                style={{ display: "flex", alignItems: "center", gap: "8px" }}
-              >
-                <Megaphone size={16} style={{ color: "var(--c-accent)" }} />
-                {modalMode === "create" ? "Novo Banner" : "Editar Banner"}
-              </span>
-              <button
-                className="cms-modal-close"
-                onClick={() => setModalOpen(false)}
-              >
-                <X size={18} />
-              </button>
-            </div>
-            <form onSubmit={handleSave}>
-              <div
-                className="cms-modal-body"
-                style={{
-                  display: "flex",
-                  flexDirection: "column",
-                  gap: "16px",
-                }}
-              >
-                <div className="cms-form-group" style={{ marginBottom: 0 }}>
-                  <label className="cms-label">
-                    Título do Banner <span>*</span>
-                  </label>
-                  <input
-                    className="cms-input"
-                    required
-                    value={titulo}
-                    onChange={(e) => setTitulo(e.target.value)}
-                    placeholder="Ex: Anúncio Topo - Farmácia Russas, Campanha Maio..."
-                    autoFocus
-                  />
-                </div>
-
-                <div className="cms-form-group" style={{ marginBottom: 0 }}>
-                  <label className="cms-label">
-                    Link de Destino (URL do redirecionamento)
-                  </label>
-                  <input
-                    className="cms-input"
-                    type="url"
-                    value={linkUrl}
-                    onChange={(e) => setLinkUrl(e.target.value)}
-                    placeholder="Ex: https://www.parceiro.com.br"
-                  />
-                </div>
-
-                <div className="cms-form-group" style={{ marginBottom: 0 }}>
-                  <label className="cms-label">
-                    Posição de Exibição <span>*</span>
-                  </label>
-                  <select
-                    className="cms-select"
-                    required
-                    value={posicao}
-                    onChange={(e) => setPosicao(e.target.value)}
-                  >
-                    <option value="topo_interna">
-                      Topo da Matéria (Interna)
-                    </option>
-                    <option value="topo_categoria">Topo da Página de Categoria</option>
-                    <option value="topo_home">Topo da Home Page</option>
-                    <option value="meio_home">Meio da Home Page</option>
-                  </select>
-                  <span className="cms-form-hint">
-                    Define o local exato onde o banner de propaganda será
-                    renderizado no portal público.
-                  </span>
-                </div>
-
-                {(posicao === "topo_interna" || posicao === "topo_categoria") && (
+      {
+        modalOpen && (
+          <div className="cms-modal-overlay" onClick={() => setModalOpen(false)}>
+            <div className="cms-modal" onClick={(e) => e.stopPropagation()}>
+              <div className="cms-modal-header">
+                <span
+                  className="cms-modal-title"
+                  style={{ display: "flex", alignItems: "center", gap: "8px" }}
+                >
+                  <Megaphone size={16} style={{ color: "var(--c-accent)" }} />
+                  {modalMode === "create" ? "Novo Banner" : "Editar Banner"}
+                </span>
+                <button
+                  className="cms-modal-close"
+                  onClick={() => setModalOpen(false)}
+                >
+                  <X size={18} />
+                </button>
+              </div>
+              <form onSubmit={handleSave}>
+                <div
+                  className="cms-modal-body"
+                  style={{
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: "16px",
+                  }}
+                >
                   <div className="cms-form-group" style={{ marginBottom: 0 }}>
                     <label className="cms-label">
-                      Filtrar por Categoria (Opcional)
+                      Título do Banner <span>*</span>
+                    </label>
+                    <input
+                      className="cms-input"
+                      required
+                      value={titulo}
+                      onChange={(e) => setTitulo(e.target.value)}
+                      placeholder="Ex: Anúncio Topo - Farmácia Russas, Campanha Maio..."
+                      autoFocus
+                    />
+                  </div>
+
+                  <div className="cms-form-group" style={{ marginBottom: 0 }}>
+                    <label className="cms-label">
+                      Link de Destino (URL do redirecionamento)
+                    </label>
+                    <input
+                      className="cms-input"
+                      type="url"
+                      value={linkUrl}
+                      onChange={(e) => setLinkUrl(e.target.value)}
+                      placeholder="Ex: https://www.parceiro.com.br"
+                    />
+                  </div>
+
+                  <div className="cms-form-group" style={{ marginBottom: 0 }}>
+                    <label className="cms-label">
+                      Posição de Exibição <span>*</span>
                     </label>
                     <select
                       className="cms-select"
-                      value={categoriaSelecionada}
-                      onChange={(e) => setCategoriaSelecionada(e.target.value)}
+                      required
+                      value={posicao}
+                      onChange={(e) => setPosicao(e.target.value)}
                     >
-                      <option value="">
-                        Geral (Exibir em todas as categorias)
+                      <option value="topo_interna">
+                        Topo da Matéria (Interna)
                       </option>
-                      {categorias.map((cat) => (
-                        <option key={cat.id} value={cat.slug}>
-                          {cat.nome}
-                        </option>
-                      ))}
+                      <option value="topo_categoria">Topo da Página de Categoria</option>
+                      <option value="topo_home">Topo da Home Page</option>
+                      <option value="meio_home">Meio da Home Page</option>
                     </select>
                     <span className="cms-form-hint">
-                      Escolha uma categoria específica se quiser que este banner
-                      seja veiculado somente dentro das matérias daquela aba.
+                      Define o local exato onde o banner de propaganda será
+                      renderizado no portal público.
                     </span>
                   </div>
-                )}
 
-                <div className="cms-form-group" style={{ marginBottom: 0 }}>
-                  <label
-                    className="cms-label"
-                    style={{
-                      display: "flex",
-                      alignItems: "center",
-                      gap: "8px",
-                      cursor: "pointer",
-                    }}
-                  >
-                    <input
-                      type="checkbox"
-                      checked={ativo}
-                      onChange={(e) => setAtivo(e.target.checked)}
+                  {(posicao === "topo_interna" || posicao === "topo_categoria") && (
+                    <div className="cms-form-group" style={{ marginBottom: 0 }}>
+                      <label className="cms-label">
+                        Filtrar por Categoria (Opcional)
+                      </label>
+                      <select
+                        className="cms-select"
+                        value={categoriaSelecionada}
+                        onChange={(e) => setCategoriaSelecionada(e.target.value)}
+                      >
+                        <option value="">
+                          Geral (Exibir em todas as categorias)
+                        </option>
+                        {categorias.map((cat) => (
+                          <option key={cat.id} value={cat.slug}>
+                            {cat.nome}
+                          </option>
+                        ))}
+                      </select>
+                      <span className="cms-form-hint">
+                        Escolha uma categoria específica se quiser que este banner
+                        seja veiculado somente dentro das matérias daquela aba.
+                      </span>
+                    </div>
+                  )}
+
+                  <div className="cms-form-group" style={{ marginBottom: 0 }}>
+                    <label
+                      className="cms-label"
                       style={{
-                        width: "16px",
-                        height: "16px",
-                        accentColor: "var(--c-accent)",
+                        display: "flex",
+                        alignItems: "center",
+                        gap: "8px",
+                        cursor: "pointer",
                       }}
-                    />
-                    <span>Banner Ativo (Disponível no Portal)</span>
-                  </label>
-                </div>
-
-                <div className="cms-form-group" style={{ marginBottom: 0 }}>
-                  <label className="cms-label">
-                    Imagem do Banner <span>*</span>
-                  </label>
-                  <div
-                    style={{
-                      display: "flex",
-                      alignItems: "center",
-                      gap: "16px",
-                      marginTop: "8px",
-                    }}
-                  >
-                    {imagemPreview ? (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img
-                        src={imagemPreview}
-                        alt="Preview"
-                        style={{
-                          width: "120px",
-                          height: "67px",
-                          borderRadius: "4px",
-                          objectFit: "cover",
-                          border: "2px solid var(--c-border)",
-                        }}
-                      />
-                    ) : (
-                      <div
-                        style={{
-                          width: "120px",
-                          height: "67px",
-                          borderRadius: "4px",
-                          background: "rgba(255,255,255,0.03)",
-                          border: "1px dashed var(--c-border)",
-                          display: "flex",
-                          alignItems: "center",
-                          justifyContent: "center",
-                          color: "var(--c-muted)",
-                        }}
-                      >
-                        <ImageIcon size={20} />
-                      </div>
-                    )}
-
-                    <div>
+                    >
                       <input
-                        ref={fileRef}
-                        type="file"
-                        accept="image/*"
-                        style={{ display: "none" }}
-                        onChange={handleImagemChange}
+                        type="checkbox"
+                        checked={ativo}
+                        onChange={(e) => setAtivo(e.target.checked)}
+                        style={{
+                          width: "16px",
+                          height: "16px",
+                          accentColor: "var(--c-accent)",
+                        }}
                       />
-                      <button
-                        type="button"
-                        className="cms-btn cms-btn-secondary"
-                        onClick={() => fileRef.current?.click()}
-                      >
-                        <ImageIcon size={14} />
-                        <span>
-                          {imagemPreview
-                            ? "Trocar Imagem"
-                            : "Selecionar Imagem"}
-                        </span>
-                      </button>
-                    </div>
+                      <span>Banner Ativo (Disponível no Portal)</span>
+                    </label>
                   </div>
-                  <div
-                    style={{
-                      marginTop: "12px",
-                      fontSize: "12.5px",
-                      color: "rgba(255, 255, 255, 0.5)",
-                      background: "rgba(255, 255, 255, 0.02)",
-                      padding: "10px 14px",
-                      borderRadius: "6px",
-                      border: "1px solid rgba(255, 255, 255, 0.05)",
-                      display: "flex",
-                      gap: "8px",
-                      alignItems: "flex-start",
-                      lineHeight: "1.4",
-                    }}
-                  >
-                    <span style={{ fontSize: "14px", marginTop: "1px" }}>
-                      💡
-                    </span>
-                    <div>
-                      <strong>Tamanho ideal recomendado:</strong>
-                      <div style={{ marginTop: "2px" }}>
-                        {posicao === "topo_home" && (
-                          <>
-                            Para o <strong>Topo da Home</strong>, envie uma
-                            imagem de <strong>970 x 135px</strong> (ou 970x90px)
-                            para preencher a largura total sem cortes.
-                          </>
-                        )}
-                        {posicao === "meio_home" && (
-                          <>
-                            Para o <strong>Meio da Home</strong>, envie uma
-                            imagem de <strong>860 x 140px</strong> (ou 728x90px)
-                            para se ajustar no feed central.
-                          </>
-                        )}
-                        {posicao === "topo_interna" && (
-                          <>
-                            Para o <strong>Topo da Matéria (Interna)</strong>,
-                            envie uma imagem de <strong>1200 x 135px</strong>{" "}
-                            para cobrir a largura total do topo do artigo.
-                          </>
-                        )}
-                        {posicao === "topo_categoria" && (
-                          <>
-                            Para o <strong>Topo da Página de Categoria</strong>,
-                            envie uma imagem de <strong>1280 x 140px</strong>{" "}
-                            para cobrir a largura total do topo da categoria.
-                          </>
-                        )}
+
+                  <div className="cms-form-group" style={{ marginBottom: 0 }}>
+                    <label className="cms-label">
+                      Imagem do Banner <span>*</span>
+                    </label>
+
+                    <div
+                      className="cms-upload-row"
+                      style={{
+                        display: "flex",
+                        alignItems: "center",
+                        gap: "16px",
+                        marginTop: "8px",
+                      }}
+                    >
+                      {imagemPreview ? (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img
+                          src={imagemPreview}
+                          alt="Preview"
+                          style={{
+                            width: "120px",
+                            height: "67px",
+                            borderRadius: "4px",
+                            objectFit: "cover",
+                            border: "2px solid var(--c-border)",
+                          }}
+                        />
+                      ) : (
+                        <div
+                          style={{
+                            width: "120px",
+                            height: "67px",
+                            borderRadius: "4px",
+                            background: "rgba(255,255,255,0.03)",
+                            border: "1px dashed var(--c-border)",
+                            display: "flex",
+                            alignItems: "center",
+                            justifyContent: "center",
+                            color: "var(--c-muted)",
+                          }}
+                        >
+                          <ImageIcon size={20} />
+                        </div>
+                      )}
+
+                      <div>
+                        <input
+                          ref={fileRef}
+                          type="file"
+                          accept="image/*"
+                          style={{ display: "none" }}
+                          onChange={handleImagemChange}
+                        />
+                        <button
+                          type="button"
+                          className="cms-btn cms-btn-secondary"
+                          onClick={() => fileRef.current?.click()}
+                        >
+                          <ImageIcon size={14} />
+                          <span>
+                            {imagemPreview
+                              ? "Trocar Imagem"
+                              : "Selecionar Imagem"}
+                          </span>
+                        </button>
+                      </div>
+                    </div>
+                    <div
+                      style={{
+                        marginTop: "12px",
+                        fontSize: "12.5px",
+                        color: "rgba(255, 255, 255, 0.5)",
+                        background: "rgba(255, 255, 255, 0.02)",
+                        padding: "10px 14px",
+                        borderRadius: "6px",
+                        border: "1px solid rgba(255, 255, 255, 0.05)",
+                        display: "flex",
+                        gap: "8px",
+                        alignItems: "flex-start",
+                        lineHeight: "1.4",
+                      }}
+                    >
+                      <span style={{ fontSize: "14px", marginTop: "1px" }}>
+                        💡
+                      </span>
+                      <div>
+                        <strong>Tamanho ideal recomendado:</strong>
+                        <div style={{ marginTop: "2px" }}>
+                          {posicao === "topo_home" && (
+                            <>
+                              Para o <strong>Topo da Home</strong>, envie uma
+                              imagem de <strong>970 x 135px</strong> (ou 970x90px)
+                              para preencher a largura total sem cortes.
+                            </>
+                          )}
+                          {posicao === "meio_home" && (
+                            <>
+                              Para o <strong>Meio da Home</strong>, envie uma
+                              imagem de <strong>860 x 140px</strong> (ou 728x90px)
+                              para se ajustar no feed central.
+                            </>
+                          )}
+                          {posicao === "topo_interna" && (
+                            <>
+                              Para o <strong>Topo da Matéria (Interna)</strong>,
+                              envie uma imagem de <strong>1200 x 135px</strong>{" "}
+                              para cobrir a largura total do topo do artigo.
+                            </>
+                          )}
+                          {posicao === "topo_categoria" && (
+                            <>
+                              Para o <strong>Topo da Página de Categoria</strong>,
+                              envie uma imagem de <strong>1280 x 140px</strong>{" "}
+                              para cobrir a largura total do topo da categoria.
+                            </>
+                          )}
+                        </div>
                       </div>
                     </div>
                   </div>
                 </div>
-              </div>
 
+                <div className="cms-modal-footer">
+                  <button
+                    type="button"
+                    className="cms-btn cms-btn-secondary"
+                    onClick={() => setModalOpen(false)}
+                  >
+                    Cancelar
+                  </button>
+                  <button
+                    type="submit"
+                    className="cms-btn cms-btn-primary"
+                    disabled={saving}
+                  >
+                    {saving ? (
+                      <>
+                        <div
+                          className="cms-spinner"
+                          style={{ width: 14, height: 14, borderWidth: 2 }}
+                        />
+                        <span>Salvando...</span>
+                      </>
+                    ) : (
+                      <span>Salvar</span>
+                    )}
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        )
+      }
+
+      {/* Modal Confirmar Exclusão */}
+      {
+        confirmDeleteId && (
+          <div
+            className="cms-modal-overlay"
+            onClick={() => setConfirmDeleteId(null)}
+          >
+            <div className="cms-modal" onClick={(e) => e.stopPropagation()}>
+              <div className="cms-modal-header">
+                <span
+                  className="cms-modal-title"
+                  style={{ display: "flex", alignItems: "center", gap: "8px" }}
+                >
+                  <AlertTriangle size={16} style={{ color: "#ef4444" }} />
+                  Excluir Banner
+                </span>
+                <button
+                  className="cms-modal-close"
+                  onClick={() => setConfirmDeleteId(null)}
+                >
+                  <X size={18} />
+                </button>
+              </div>
+              <div className="cms-modal-body">
+                <p style={{ fontSize: "14px", lineHeight: "1.5" }}>
+                  Deseja realmente remover o banner publicitário{" "}
+                  <strong
+                    style={{ color: "var(--c-accent)" }}
+                  >{`"${bannerParaExcluir?.titulo}"`}</strong>
+                  ?
+                </p>
+                <p
+                  style={{
+                    marginTop: "8px",
+                    color: "var(--c-secondary)",
+                    fontSize: "12.5px",
+                  }}
+                >
+                  Esta ação excluirá permanentemente a imagem associada no
+                  Cloudinary e removerá o anúncio do site público.
+                </p>
+              </div>
               <div className="cms-modal-footer">
                 <button
-                  type="button"
                   className="cms-btn cms-btn-secondary"
-                  onClick={() => setModalOpen(false)}
+                  onClick={() => setConfirmDeleteId(null)}
                 >
                   Cancelar
                 </button>
                 <button
-                  type="submit"
-                  className="cms-btn cms-btn-primary"
-                  disabled={saving}
+                  className="cms-btn cms-btn-danger"
+                  disabled={deleting}
+                  onClick={() => confirmDeleteId && handleDelete(confirmDeleteId)}
                 >
-                  {saving ? (
-                    <>
-                      <div
-                        className="cms-spinner"
-                        style={{ width: 14, height: 14, borderWidth: 2 }}
-                      />
-                      <span>Salvando...</span>
-                    </>
-                  ) : (
-                    <span>Salvar</span>
-                  )}
+                  {deleting ? "Excluindo..." : "Confirmar Remoção"}
                 </button>
               </div>
-            </form>
-          </div>
-        </div>
-      )}
-
-      {/* Modal Confirmar Exclusão */}
-      {confirmDeleteId && (
-        <div
-          className="cms-modal-overlay"
-          onClick={() => setConfirmDeleteId(null)}
-        >
-          <div className="cms-modal" onClick={(e) => e.stopPropagation()}>
-            <div className="cms-modal-header">
-              <span
-                className="cms-modal-title"
-                style={{ display: "flex", alignItems: "center", gap: "8px" }}
-              >
-                <AlertTriangle size={16} style={{ color: "#ef4444" }} />
-                Excluir Banner
-              </span>
-              <button
-                className="cms-modal-close"
-                onClick={() => setConfirmDeleteId(null)}
-              >
-                <X size={18} />
-              </button>
-            </div>
-            <div className="cms-modal-body">
-              <p style={{ fontSize: "14px", lineHeight: "1.5" }}>
-                Deseja realmente remover o banner publicitário{" "}
-                <strong
-                  style={{ color: "var(--c-accent)" }}
-                >{`"${bannerParaExcluir?.titulo}"`}</strong>
-                ?
-              </p>
-              <p
-                style={{
-                  marginTop: "8px",
-                  color: "var(--c-secondary)",
-                  fontSize: "12.5px",
-                }}
-              >
-                Esta ação excluirá permanentemente a imagem associada no
-                Cloudinary e removerá o anúncio do site público.
-              </p>
-            </div>
-            <div className="cms-modal-footer">
-              <button
-                className="cms-btn cms-btn-secondary"
-                onClick={() => setConfirmDeleteId(null)}
-              >
-                Cancelar
-              </button>
-              <button
-                className="cms-btn cms-btn-danger"
-                disabled={deleting}
-                onClick={() => confirmDeleteId && handleDelete(confirmDeleteId)}
-              >
-                {deleting ? "Excluindo..." : "Confirmar Remoção"}
-              </button>
             </div>
           </div>
-        </div>
-      )}
+        )
+      }
     </>
   );
 }
